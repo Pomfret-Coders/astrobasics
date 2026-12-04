@@ -1,6 +1,6 @@
 # CosmicLens — Astro Basics
 
-A small static site for beginners learning **smart telescopes** and **night-sky imaging**. Two linked field guides cover first-night setup, exposure choices, beginner deep-sky targets, and the Bortle dark-sky scale.
+A small static site for beginners learning **naked-eye observing**, **smart telescopes**, and **night-sky imaging**. Linked field guides cover first steps under the stars, first-night scope setup, exposure choices, beginner deep-sky targets, and the Bortle dark-sky scale.
 
 **Live site:** [pomfret-coders.github.io/astrobasics](https://pomfret-coders.github.io/astrobasics/)
 
@@ -11,6 +11,12 @@ A small static site for beginners learning **smart telescopes** and **night-sky 
 ### Hub
 
 [![CosmicLens Astro Basics hub](docs/preview-hub.png)](https://pomfret-coders.github.io/astrobasics/)
+
+### Naked-Eye Observing
+
+Dark adaptation, finding north, Moon phases, filterable targets by sky brightness, and a seasonal constellation guide for northern mid-latitudes.
+
+**Live:** [naked_eye_observing.html](https://pomfret-coders.github.io/astrobasics/naked_eye_observing.html)
 
 ### Using a Smart Telescope
 
@@ -30,11 +36,12 @@ Filterable deep-sky target cards (nebulae, galaxies, clusters) plus an interacti
 
 | File | URL | What it does |
 | --- | --- | --- |
-| `index.html` | [/](https://pomfret-coders.github.io/astrobasics/) | Landing hub with links to both guides |
+| `index.html` | [/](https://pomfret-coders.github.io/astrobasics/) | Landing hub with links to all guides |
+| `naked_eye_observing.html` | [/naked_eye_observing.html](https://pomfret-coders.github.io/astrobasics/naked_eye_observing.html) | Naked-eye first steps, targets, seasonal sky |
 | `smart_telescopes.html` | [/smart_telescopes.html](https://pomfret-coders.github.io/astrobasics/smart_telescopes.html) | Smart-scope workflow, exposure planner, gear notes |
 | `astrophotography_guide_bortle_scale.html` | [/astrophotography_guide_bortle_scale.html](https://pomfret-coders.github.io/astrobasics/astrophotography_guide_bortle_scale.html) | Target catalog + Bortle scale explorer |
 
-Both guides share a top nav so you can jump between **Targets & sky** and **Smart telescopes**.
+All guides share a top nav: **Naked eye**, **Targets & sky**, and **Smart telescopes**.
 
 ---
 
@@ -43,10 +50,11 @@ Both guides share a top nav so you can jump between **Targets & sky** and **Smar
 - **Dark “space” UI** — Tailwind via CDN, Inter, cyan/purple accents on a deep navy background
 - **No build step** — plain HTML/CSS/JS; open a file or serve the folder
 - **Interactive tools**
+  - Naked-eye target filters by sky brightness + seasonal sky picker
   - Target category filters (All / Nebulae / Galaxies / Star Clusters)
   - Bortle class slider and buttons (1–9)
   - Exposure planner choices for mount mode, sky brightness, and target type
-- **Beginner-focused copy** — Seestar, Dwarf, Vespera, Origin-oriented, without assuming a full astrophoto rig
+- **Beginner-focused copy** — from unaided eyes up through Seestar, Dwarf, Vespera, and Origin
 
 ---
 
@@ -55,6 +63,7 @@ Both guides share a top nav so you can jump between **Targets & sky** and **Smar
 ```
 astrobasics/
 ├── index.html
+├── naked_eye_observing.html
 ├── smart_telescopes.html
 ├── astrophotography_guide_bortle_scale.html
 ├── docs/

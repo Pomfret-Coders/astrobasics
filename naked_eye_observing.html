@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CosmicLens | Naked-Eye Observing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            space: {
+              950: '#050814',
+              900: '#0b1026',
+              800: '#131b3a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-space-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 relative overflow-x-hidden">
+
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-purple-700/20 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/3 -right-32 w-96 h-96 bg-cyan-600/15 rounded-full blur-3xl"></div>
+    <div class="absolute inset-0 opacity-40" style="background-image: radial-gradient(#ffffff 1px, transparent 1px), radial-gradient(#a5f3fc 1px, transparent 1px); background-size: 90px 90px, 140px 140px; background-position: 0 0, 45px 45px;"></div>
+  </div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <nav aria-label="Guide" class="flex flex-wrap justify-center gap-2 mb-10">
+      <a href="naked_eye_observing.html" aria-current="page" class="px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 text-sm font-medium shadow-lg shadow-cyan-500/20">
+        Naked eye
+      </a>
+      <a href="astrophotography_guide_bortle_scale.html" class="px-4 py-2 rounded-xl bg-space-800 hover:bg-slate-800 border border-slate-700/70 text-sm font-medium text-slate-200 transition">
+        Targets &amp; sky
+      </a>
+      <a href="smart_telescopes.html" class="px-4 py-2 rounded-xl bg-space-800 hover:bg-slate-800 border border-slate-700/70 text-sm font-medium text-slate-200 transition">
+        Smart telescopes
+      </a>
+    </nav>
+
+    <header class="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-space-800/80 border border-purple-500/30 text-cyan-300 text-xs font-medium tracking-wide uppercase mb-4">
+        <span>✨ Night Sky Field Guide</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
+        Naked-Eye <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">Observing</span>
+      </h1>
+      <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
+        No gear required. Learn how to dark-adapt, find north, read the Moon, and pick what is worth looking at tonight — from bright planets to seasonal constellations.
+      </p>
+      <nav class="mt-6 flex flex-wrap justify-center gap-3">
+        <a href="#start" class="px-4 py-2 rounded-xl bg-space-800 hover:bg-slate-800 border border-slate-700/70 text-sm font-medium text-slate-200 transition">
+          First steps
+        </a>
+        <a href="#tonight" class="px-4 py-2 rounded-xl bg-space-800 hover:bg-slate-800 border border-slate-700/70 text-sm font-medium text-slate-200 transition">
+          What to look for
+        </a>
+        <a href="#season" class="px-4 py-2 rounded-xl bg-space-800 hover:bg-slate-800 border border-slate-700/70 text-sm font-medium text-slate-200 transition">
+          By season
+        </a>
+      </nav>
+    </header>
+
+    <section id="start" class="mb-20">
+      <div class="mb-8 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Before you look up</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-1">
+          Most of what people miss is not faint objects — it is bright screens, porch lights, and looking too soon after stepping outside.
+        </p>
+      </div>
+
+      <ol class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <li class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <p class="text-cyan-300 text-sm font-semibold mb-1">1 · Give your eyes 20 minutes</p>
+          <p class="text-slate-300 text-sm leading-relaxed">Rod cells need time in the dark. Dim your phone to the lowest red or night mode, or leave it in a pocket. After about 20 minutes, the Milky Way and faint stars start to show if your sky allows them.</p>
+        </li>
+        <li class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <p class="text-cyan-300 text-sm font-semibold mb-1">2 · Block local lights</p>
+          <p class="text-slate-300 text-sm leading-relaxed">Stand in a shadow: behind a car, a tree, or a building. A security flood across the yard can erase more stars than a city skyglow twenty miles away.</p>
+        </li>
+        <li class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <p class="text-cyan-300 text-sm font-semibold mb-1">3 · Find north once</p>
+          <p class="text-slate-300 text-sm leading-relaxed">In the northern hemisphere, find the Big Dipper. The two stars at the outer edge of the “bowl” point to Polaris, the North Star. Once you have north, east is right, west is left when you face it.</p>
+        </li>
+        <li class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <p class="text-cyan-300 text-sm font-semibold mb-1">4 · Check the Moon</p>
+          <p class="text-slate-300 text-sm leading-relaxed">A bright Moon is great for lunar detail and terrible for the Milky Way. New Moon to a thin crescent is best for faint stars. Near full Moon, stick to planets, bright constellations, and the Moon itself.</p>
+        </li>
+      </ol>
+
+      <div class="mt-4 bg-space-900/60 border border-slate-800 rounded-2xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <h3 class="text-white font-semibold mb-2">Sky quality still matters</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            From a city (Bortle 7–9) you still get planets, the Moon, and the brightest dozen stars. From suburbs you add the Big Dipper, Orion, and maybe the Pleiades. Darker sites unlock the Milky Way.
+            Use the
+            <a href="astrophotography_guide_bortle_scale.html#bortle-section" class="text-cyan-300 underline decoration-cyan-400/40 underline-offset-2 hover:text-cyan-200">Bortle explorer</a>
+            to see what your class usually shows.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-white font-semibold mb-2">Comfort beats heroics</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">A lawn chair that reclines, a jacket, and knowing where west is will keep you outside longer than any app. If it is windy or foggy, save the night — transparency matters more than temperature.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tonight" class="mb-20">
+      <div class="mb-8 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">What is worth looking for</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-1">
+          These are reliable naked-eye targets. Filter by how dark your sky needs to be.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter by sky brightness">
+        <button type="button" data-sky="all" aria-pressed="true" class="sky-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20">All</button>
+        <button type="button" data-sky="any" aria-pressed="false" class="sky-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-space-800 text-slate-300 hover:bg-slate-800 border border-slate-700/60">Any sky</button>
+        <button type="button" data-sky="suburban" aria-pressed="false" class="sky-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-space-800 text-slate-300 hover:bg-slate-800 border border-slate-700/60">Suburban+</button>
+        <button type="button" data-sky="dark" aria-pressed="false" class="sky-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-space-800 text-slate-300 hover:bg-slate-800 border border-slate-700/60">Dark sky</button>
+      </div>
+
+      <div id="targets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <section id="season" class="mb-20">
+      <div class="mb-8 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Seasonal sky (northern mid-latitudes)</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-1">
+          Constellations shift with the seasons. Pick the season you are in — evening sky after twilight.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Select season">
+        <button type="button" data-season="winter" aria-pressed="true" class="season-btn px-4 py-2 rounded-xl text-sm font-medium transition">Winter</button>
+        <button type="button" data-season="spring" aria-pressed="false" class="season-btn px-4 py-2 rounded-xl text-sm font-medium transition">Spring</button>
+        <button type="button" data-season="summer" aria-pressed="false" class="season-btn px-4 py-2 rounded-xl text-sm font-medium transition">Summer</button>
+        <button type="button" data-season="fall" aria-pressed="false" class="season-btn px-4 py-2 rounded-xl text-sm font-medium transition">Fall</button>
+      </div>
+
+      <div class="bg-space-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <span id="season-badge" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider border bg-cyan-500/15 text-cyan-300 border-cyan-500/30">Winter</span>
+          <h3 id="season-title" class="text-xl sm:text-2xl font-bold text-white">Orion leads the winter sky</h3>
+        </div>
+        <p id="season-body" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6"></p>
+        <ul id="season-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></ul>
+      </div>
+    </section>
+
+    <section id="moon" class="mb-20">
+      <div class="mb-8 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Reading the Moon</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-1">
+          The terminator — the line between light and dark — is where craters and mountains cast long shadows and look sharpest.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-white font-semibold mb-2">Crescent (days 2–6)</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Earthshine can light the dark side. Great for dark-sky star hunting the rest of the night after it sets.</p>
+        </div>
+        <div class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-white font-semibold mb-2">First / last quarter</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Best naked-eye (and binocular) crater detail along the terminator. Half the disk is lit; contrast is high.</p>
+        </div>
+        <div class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-white font-semibold mb-2">Near full</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Bright and washed out for surface relief, but easy to find. Expect fewer stars. Fine for planets if they are up.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tips" class="mb-12">
+      <div class="mb-8 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Common mix-ups</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-white font-semibold mb-2">“Star” that does not twinkle</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Steady, bright, and on the ecliptic band? Likely a planet. Stars scintillate; planets usually look steadier because they are disks, not pinpoints.</p>
+        </div>
+        <div class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-white font-semibold mb-2">Moving “star” that does not flash</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">A slow, steady crawl across the sky is often the ISS or another satellite. Meteors are fast streaks that vanish in under a second.</p>
+        </div>
+        <div class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-white font-semibold mb-2">Cloudy haze that is not weather</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Under a dark summer sky, the Milky Way looks like a soft band of cloud through Cygnus and Sagittarius. If stars pierce it, it is the galaxy, not fog.</p>
+        </div>
+        <div class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-white font-semibold mb-2">Ready for more?</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            When you want a closer look without a traditional mount,
+            <a href="smart_telescopes.html" class="text-cyan-300 underline decoration-cyan-400/40 underline-offset-2 hover:text-cyan-200">smart telescopes</a>
+            pick up where naked-eye nights leave off.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const targets = [
+      {
+        sky: "any",
+        tag: "Any sky",
+        title: "The Moon",
+        body: "Brightest object after the Sun. Watch the terminator for crater shadows near quarter phases.",
+        tip: "Best detail: first or last quarter"
+      },
+      {
+        sky: "any",
+        tag: "Any sky",
+        title: "Venus & Jupiter",
+        body: "Often the brightest “stars” at dusk or dawn. Venus never strays far from the Sun; Jupiter can dominate the evening sky for months.",
+        tip: "No twinkle → likely a planet"
+      },
+      {
+        sky: "any",
+        tag: "Any sky",
+        title: "Big Dipper → Polaris",
+        body: "The pointer stars of the Dipper’s bowl lead to Polaris. Once you have north, the whole sky is easier to orient.",
+        tip: "Circumpolar for mid-northern latitudes"
+      },
+      {
+        sky: "suburban",
+        tag: "Suburban+",
+        title: "Orion",
+        body: "Three belt stars in a straight line, with Betelgeuse (orange) and Rigel (blue-white). The sword holds the Orion Nebula as a fuzzy patch under decent skies.",
+        tip: "Peak evenings: winter"
+      },
+      {
+        sky: "suburban",
+        tag: "Suburban+",
+        title: "Pleiades (Seven Sisters)",
+        body: "A tight sparkle of blue-white stars. Most people see 6; sharp eyes or darker skies show more.",
+        tip: "Follow Orion’s belt up and left (northern winter)"
+      },
+      {
+        sky: "suburban",
+        tag: "Suburban+",
+        title: "Summer Triangle",
+        body: "Vega, Deneb, and Altair form a huge triangle overhead on summer evenings. Useful for finding Cygnus and the Milky Way’s path.",
+        tip: "Peak evenings: summer"
+      },
+      {
+        sky: "dark",
+        tag: "Dark sky",
+        title: "Milky Way",
+        body: "A soft river of unresolved stars. Brightest toward Sagittarius in summer; Cygnus shows a dark dust lane called the Great Rift.",
+        tip: "Needs a dark, Moon-free night"
+      },
+      {
+        sky: "dark",
+        tag: "Dark sky",
+        title: "Andromeda Galaxy (M31)",
+        body: "A faint oval smudge larger than the full Moon. Use averted vision — look slightly to the side of where you think it is.",
+        tip: "Fall evenings; needs Bortle ~4 or better"
+      },
+      {
+        sky: "suburban",
+        tag: "Suburban+",
+        title: "Meteor showers",
+        body: "Perseids (August) and Geminids (December) are the reliable annual shows. Lie flat, face away from the Moon, and give it an hour.",
+        tip: "Rates climb after midnight"
+      }
+    ];
+
+    const seasons = {
+      winter: {
+        title: "Orion leads the winter sky",
+        body: "Face south after dinner. Orion stands tall; follow the belt down-left to Sirius, the brightest night star. Taurus and the Pleiades sit above and right of Orion.",
+        items: [
+          "Orion, Taurus, Canis Major",
+          "Sirius and the Winter Hexagon",
+          "Pleiades easy even from suburbs",
+          "Long nights — start after evening twilight"
+        ]
+      },
+      spring: {
+        title: "Leo and the arc to Arcturus",
+        body: "The Big Dipper is high. Arc off the handle to orange Arcturus, then spike down to Spica. Leo’s Sickle looks like a backwards question mark.",
+        items: [
+          "Leo, Bootes, Virgo",
+          "Arcturus and Spica as guides",
+          "Galaxy season starts for scopes",
+          "Milder evenings for longer sessions"
+        ]
+      },
+      summer: {
+        title: "Milky Way through the Summer Triangle",
+        body: "Vega, Deneb, and Altair overhead. From a dark site the Milky Way runs through Cygnus toward the southern horizon and Sagittarius.",
+        items: [
+          "Lyra, Cygnus, Aquila",
+          "Scorpius and Sagittarius low south",
+          "Best Milky Way of the year",
+          "Perseid meteors peaking mid-August"
+        ]
+      },
+      fall: {
+        title: "Pegasus square and Andromeda",
+        body: "The Great Square of Pegasus is your autumn landmark. From its northeast corner, hop to Andromeda — and under dark skies, to M31 itself.",
+        items: [
+          "Pegasus, Andromeda, Cassiopeia",
+          "Cassiopeia’s W near the zenith",
+          "Andromeda Galaxy for dark sites",
+          "Earlier nightfall after the equinox"
+        ]
+      }
+    };
+
+    const grid = document.getElementById("targets-grid");
+    let skyFilter = "all";
+
+    function tagClass(sky) {
+      if (sky === "any") return "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+      if (sky === "suburban") return "bg-cyan-500/15 text-cyan-300 border-cyan-500/30";
+      return "bg-purple-500/15 text-purple-300 border-purple-500/30";
+    }
+
+    function renderTargets() {
+      const list = targets.filter((t) => skyFilter === "all" || t.sky === skyFilter);
+      grid.innerHTML = list.map((t) => `
+        <article class="bg-space-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col gap-3">
+          <span class="self-start px-2.5 py-1 rounded-lg text-xs font-semibold border ${tagClass(t.sky)}">${t.tag}</span>
+          <h3 class="text-lg font-bold text-white">${t.title}</h3>
+          <p class="text-slate-400 text-sm leading-relaxed flex-1">${t.body}</p>
+          <p class="text-slate-500 text-xs border-t border-slate-800 pt-3">${t.tip}</p>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".sky-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        skyFilter = btn.dataset.sky;
+        document.querySelectorAll(".sky-btn").forEach((b) => {
+          const on = b === btn;
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          b.className = on
+            ? "sky-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20"
+            : "sky-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-space-800 text-slate-300 hover:bg-slate-800 border border-slate-700/60";
+        });
+        renderTargets();
+      });
+    });
+
+    const seasonBadge = document.getElementById("season-badge");
+    const seasonTitle = document.getElementById("season-title");
+    const seasonBody = document.getElementById("season-body");
+    const seasonList = document.getElementById("season-list");
+
+    function renderSeason(key) {
+      const s = seasons[key];
+      seasonBadge.textContent = key;
+      seasonTitle.textContent = s.title;
+      seasonBody.textContent = s.body;
+      seasonList.innerHTML = s.items.map((item) => `
+        <li class="flex gap-2 text-sm text-slate-300">
+          <span class="text-cyan-400 mt-0.5">▸</span>
+          <span>${item}</span>
+        </li>
+      `).join("");
+      document.querySelectorAll(".season-btn").forEach((b) => {
+        const on = b.dataset.season === key;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.className = on
+          ? "season-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20"
+          : "season-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-space-800 text-slate-300 hover:bg-slate-800 border border-slate-700/60";
+      });
+    }
+
+    document.querySelectorAll(".season-btn").forEach((btn) => {
+      btn.addEventListener("click", () => renderSeason(btn.dataset.season));
+    });
+
+    const month = new Date().getMonth();
+    const defaultSeason = month <= 1 || month === 11 ? "winter"
+      : month <= 4 ? "spring"
+      : month <= 7 ? "summer"
+      : "fall";
+
+    renderTargets();
+    renderSeason(defaultSeason);
+  </script>
+</body>
+</html>
