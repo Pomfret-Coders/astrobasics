@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CosmicLens | Astrophotography Targets & Bortle Scale</title>
+  <!-- Load Tailwind CSS for clean, responsive dark-mode styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter font for clean readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            space: {
+              950: '#050814',
+              900: '#0b1026',
+              800: '#131b3a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-space-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 relative overflow-x-hidden">
+
+  <!-- Subtle Cosmic Background Glow & Starfield Layer -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <!-- Nebula Purple Ambient Glow -->
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-purple-700/20 rounded-full blur-3xl"></div>
+    <!-- Cyan Ambient Glow -->
+    <div class="absolute top-1/3 -right-32 w-96 h-96 bg-cyan-600/15 rounded-full blur-3xl"></div>
+    <!-- Subtle CSS Star Dots -->
+    <div class="absolute inset-0 opacity-40" style="background-image: radial-gradient(#ffffff 1px, transparent 1px), radial-gradient(#a5f3fc 1px, transparent 1px); background-size: 90px 90px, 140px 140px; background-position: 0 0, 45px 45px;"></div>
+  </div>
+
+  <!-- Main Content Wrapper -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <nav aria-label="Guide" class="flex flex-wrap justify-center gap-2 mb-10">
+      <a href="astrophotography_guide_bortle_scale.html" aria-current="page" class="px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 text-sm font-medium shadow-lg shadow-cyan-500/20">
+        Targets &amp; sky
+      </a>
+      <a href="smart_telescopes.html" class="px-4 py-2 rounded-xl bg-space-800 hover:bg-slate-800 border border-slate-700/70 text-sm font-medium text-slate-200 transition">
+        Smart telescopes
+      </a>
+    </nav>
+
+    <!-- 1. HEADER SECTION -->
+    <header class="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-space-800/80 border border-purple-500/30 text-cyan-300 text-xs font-medium tracking-wide uppercase mb-4">
+        <span>✨ Night Sky Field Guide</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
+        Astrophotography <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">Targets & Sky Quality</span>
+      </h1>
+      <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
+        Plan your next imaging session. Explore beginner-friendly deep-sky objects and check how local light pollution affects your camera sensor using the Bortle Scale.
+      </p>
+      <!-- Quick Jump Links -->
+      <nav class="mt-6 flex flex-wrap justify-center gap-3">
+        <a href="#targets-section" class="px-4 py-2 rounded-xl bg-space-800 hover:bg-slate-800 border border-slate-700/70 text-sm font-medium text-slate-200 transition">
+          🔭 Deep-Sky Targets
+        </a>
+        <a href="#bortle-section" class="px-4 py-2 rounded-xl bg-space-800 hover:bg-slate-800 border border-slate-700/70 text-sm font-medium text-slate-200 transition">
+          🌌 Bortle Scale Explorer
+        </a>
+      </nav>
+    </header>
+
+    <!-- 2. TOP ASTROPHOTOGRAPHY TARGETS SECTION -->
+    <section id="targets-section" class="mb-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Top Astrophotography Targets</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-1">Filter bright deep-sky objects by category to find your next target.</p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div id="filter-buttons" class="flex flex-wrap gap-2" role="group" aria-label="Filter astrophotography targets">
+          <button data-filter="all" aria-pressed="true" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20">
+            All
+          </button>
+          <button data-filter="Nebula" aria-pressed="false" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-space-800 text-slate-300 hover:bg-slate-800 border border-slate-700/60">
+            Nebulae
+          </button>
+          <button data-filter="Galaxy" aria-pressed="false" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-space-800 text-slate-300 hover:bg-slate-800 border border-slate-700/60">
+            Galaxies
+          </button>
+          <button data-filter="Star Cluster" aria-pressed="false" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-space-800 text-slate-300 hover:bg-slate-800 border border-slate-700/60">
+            Star Clusters
+          </button>
+        </div>
+      </div>
+
+      <!-- Responsive Card Grid (Populated via JavaScript) -->
+      <div id="targets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cards will be injected here cleanly by our JS code -->
+      </div>
+    </section>
+
+    <!-- 3. BORTLE DARK-SKY SCALE SECTION -->
+    <section id="bortle-section" class="mb-12">
+      <div class="mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Bortle Dark-Sky Scale</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-1">
+          Select a class from <strong class="text-cyan-400">1 (Pristine Dark Sky)</strong> to <strong class="text-purple-400">9 (Inner-City Sky)</strong> to inspect viewing conditions and camera tips.
+        </p>
+      </div>
+
+      <div class="bg-space-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <!-- Interactive Slider + Quick Class Buttons -->
+        <div class="mb-8">
+          <div class="flex justify-between items-center mb-3">
+            <label for="bortle-slider" class="text-sm font-medium text-slate-300">
+              Select Bortle Class: <span id="slider-label-value" class="text-cyan-400 font-bold text-base ml-1">Class 4</span>
+            </label>
+            <span class="text-xs text-slate-400">Drag slider or tap a number</span>
+          </div>
+
+          <!-- Range Slider -->
+          <input
+            id="bortle-slider"
+            type="range"
+            min="1"
+            max="9"
+            value="4"
+            class="w-full h-2.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400 mb-5"
+          />
+
+          <!-- Clickable Class Buttons (1 to 9) -->
+          <div id="bortle-buttons" class="grid grid-cols-9 gap-1.5 sm:gap-2">
+            <!-- Buttons 1-9 generated cleanly by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Dynamic Readout Card -->
+        <div id="bortle-readout" aria-live="polite" class="bg-space-950/90 border border-slate-800/90 rounded-2xl p-5 sm:p-7 transition-all duration-300">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+            <div>
+              <div class="flex items-center gap-3">
+                <!-- ponytail: readout text filled by updateBortleScale() on load -->
+                <span id="readout-badge"></span>
+                <span id="readout-color-dot"></span>
+              </div>
+              <h3 id="readout-title" class="text-xl sm:text-2xl font-bold text-white mt-2"></h3>
+            </div>
+
+            <!-- Limiting Magnitude Box -->
+            <div class="bg-space-900 px-4 py-3 rounded-xl border border-slate-800 text-left sm:text-right">
+              <div class="text-xs text-slate-400 uppercase tracking-wider">Naked-Eye Limiting Mag</div>
+              <div id="readout-magnitude" class="text-lg sm:text-xl font-bold text-cyan-400"></div>
+            </div>
+          </div>
+
+          <!-- Details Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5">
+            <div class="bg-space-900/60 p-4 rounded-xl border border-slate-800/70">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-1.5">
+                🌌 Milky Way & Sky Appearance
+              </h4>
+              <p id="readout-milkyway" class="text-slate-300 text-sm leading-relaxed"></p>
+            </div>
+
+            <div class="bg-space-900/60 p-4 rounded-xl border border-slate-800/70">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-1.5">
+                📸 Astrophotography Tips
+              </h4>
+              <p id="readout-tips" class="text-slate-300 text-sm leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-slate-400 text-xs pt-6 border-t border-slate-800/60">
+      Clear skies! Built as a clean HTML, Tailwind CSS, and Vanilla JavaScript learning project.
+    </footer>
+
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. DATA: ASTROPHOTOGRAPHY TARGETS
+    // =========================================================================
+    const astroTargets = [
+      {
+        name: "Orion Nebula",
+        catalog: "M42",
+        type: "Nebula",
+        season: "Winter",
+        bortle: "Class 1 – 7",
+        description: "One of the brightest emission nebulae in the night sky, easily captured even with a basic DSLR and telephoto lens.",
+        accent: "from-purple-500/20 to-pink-500/20",
+        badgeColor: "text-purple-300 bg-purple-500/15 border-purple-500/30"
+      },
+      {
+        name: "Andromeda Galaxy",
+        catalog: "M31",
+        type: "Galaxy",
+        season: "Autumn",
+        bortle: "Class 1 – 6",
+        description: "Our nearest major galactic neighbor at 2.5 million light-years away, spanning wider than six full moons in the sky.",
+        accent: "from-cyan-500/20 to-blue-500/20",
+        badgeColor: "text-cyan-300 bg-cyan-500/15 border-cyan-500/30"
+      },
+      {
+        name: "Pleiades (Seven Sisters)",
+        catalog: "M45",
+        type: "Star Cluster",
+        season: "Autumn / Winter",
+        bortle: "Class 1 – 7",
+        description: "A dazzling open star cluster wrapped in delicate blue reflection nebulosity that shines brightly in short exposures.",
+        accent: "from-sky-500/20 to-indigo-500/20",
+        badgeColor: "text-sky-300 bg-sky-500/15 border-sky-500/30"
+      },
+      {
+        name: "Lagoon Nebula",
+        catalog: "M8",
+        type: "Nebula",
+        season: "Summer",
+        bortle: "Class 1 – 6",
+        description: "A giant interstellar cloud of glowing hydrogen gas located near the dense star fields of the Milky Way core.",
+        accent: "from-rose-500/20 to-purple-500/20",
+        badgeColor: "text-purple-300 bg-purple-500/15 border-purple-500/30"
+      },
+      {
+        name: "Whirlpool Galaxy",
+        catalog: "M51",
+        type: "Galaxy",
+        season: "Spring",
+        bortle: "Class 1 – 5",
+        description: "A classic face-on spiral galaxy interacting with a smaller companion galaxy, rewarding longer focal length telescopes.",
+        accent: "from-cyan-500/20 to-teal-500/20",
+        badgeColor: "text-cyan-300 bg-cyan-500/15 border-cyan-500/30"
+      },
+      {
+        name: "Ring Nebula",
+        catalog: "M57",
+        type: "Nebula",
+        season: "Summer",
+        bortle: "Class 1 – 7",
+        description: "A compact, colorful planetary nebula formed by a dying sun-like star shedding its outer layers into space.",
+        accent: "from-emerald-500/20 to-purple-500/20",
+        badgeColor: "text-purple-300 bg-purple-500/15 border-purple-500/30"
+      }
+    ];
+
+    // =========================================================================
+    // 2. DATA: BORTLE DARK-SKY SCALE (CLASSES 1 TO 9)
+    // =========================================================================
+    const bortleData = {
+      1: {
+        title: "Excellent Dark-Sky Site",
+        magnitude: "7.6 – 8.0",
+        badgeClass: "bg-indigo-500/20 text-indigo-300 border-indigo-500/40",
+        dotClass: "bg-indigo-400",
+        milkyWay: "The Milky Way casts visible shadows on the ground. Zodiacal light and gegenschein are obvious, and constellations can be hard to recognize amid thousands of stars.",
+        tips: "Pure broadband heaven! Shoot faint dust clouds, dark nebulae, and distant galaxies with zero light-pollution filters needed."
+      },
+      2: {
+        title: "Typical Truly Dark Site",
+        magnitude: "7.1 – 7.5",
+        badgeClass: "bg-blue-500/20 text-blue-300 border-blue-500/40",
+        dotClass: "bg-blue-400",
+        milkyWay: "Summer Milky Way appears highly structured with dark dust lanes visible to the naked eye. No light domes appear along the horizon.",
+        tips: "Ideal for wide-field Milky Way landscapes and faint broadband targets like the Iris Nebula or Integrated Flux Nebula."
+      },
+      3: {
+        title: "Rural Sky",
+        magnitude: "6.6 – 7.0",
+        badgeClass: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40",
+        dotClass: "bg-cyan-400",
+        milkyWay: "Milky Way still looks complex and dramatic overhead, though faint low-lying light domes may appear near distant towns.",
+        tips: "Standard UV/IR cut filters work great. Longer sub-exposures (3–5 minutes) easily capture subtle outer galaxy arms."
+      },
+      4: {
+        title: "Rural / Suburban Transition",
+        magnitude: "6.1 – 6.5",
+        badgeClass: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+        dotClass: "bg-emerald-400",
+        milkyWay: "Impressive Milky Way visible well above the horizon, though light domes are obvious in several directions.",
+        tips: "Great balance of accessibility and dark skies. Broadband RGB imaging of galaxies and reflection nebulae works well without heavy filters."
+      },
+      5: {
+        title: "Suburban Sky",
+        magnitude: "5.6 – 6.0",
+        badgeClass: "bg-lime-500/20 text-lime-300 border-lime-500/40",
+        dotClass: "bg-lime-400",
+        milkyWay: "Milky Way appears washed out near the horizon and looks faint or patchy overhead. Clouds appear brighter than the sky background.",
+        tips: "Use shorter sub-exposures (60–120s) before the bright sky background swamps the sensor, and apply background gradient extraction in post-processing."
+      },
+      6: {
+        title: "Bright Suburban Sky",
+        magnitude: "5.1 – 5.5",
+        badgeClass: "bg-yellow-500/20 text-yellow-300 border-yellow-500/40",
+        dotClass: "bg-yellow-400",
+        milkyWay: "Only the brightest portions of the Milky Way near zenith are faintly visible. Light domes glow up to 35 degrees above the horizon.",
+        tips: "Dual-narrowband filters (Ha/OIII) dramatically boost contrast on emission nebulae. Galaxies will require extra total integration time."
+      },
+      7: {
+        title: "Suburban / Urban Transition",
+        magnitude: "4.6 – 5.0",
+        badgeClass: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+        dotClass: "bg-amber-400",
+        milkyWay: "The entire sky has a grayish-white hue. The Milky Way is completely invisible to the naked eye.",
+        tips: "Stick to bright star clusters, planetary nebulae, or use narrowband filters (3nm–7nm) for emission nebulae like Orion and Lagoon."
+      },
+      8: {
+        title: "City Sky",
+        magnitude: "4.1 – 4.5",
+        badgeClass: "bg-orange-500/20 text-orange-300 border-orange-500/40",
+        dotClass: "bg-orange-400",
+        milkyWay: "Sky glows brightly orange or white; familiar constellations are missing their fainter stars.",
+        tips: "Dedicated monochrome or color narrowband imaging is your best friend. Planetary and lunar imaging are also completely unaffected!"
+      },
+      9: {
+        title: "Inner-City Sky",
+        magnitude: "4.0 or less",
+        badgeClass: "bg-rose-500/20 text-rose-300 border-rose-500/40",
+        dotClass: "bg-rose-400",
+        milkyWay: "Only the Moon, bright planets, and a handful of the brightest stars are visible through heavy urban skyglow.",
+        tips: "Focus on Solar System targets (Moon, Jupiter, Saturn) or use ultra-narrowband (3nm) H-alpha filters on bright emission nebulae."
+      }
+    };
+
+    // =========================================================================
+    // 3. RENDER TARGET CARDS & HANDLE CATEGORY FILTERING
+    // =========================================================================
+    const targetsGrid = document.getElementById("targets-grid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    // Function to render cards matching the chosen filter category
+    function renderTargets(selectedCategory = "all") {
+      // Clear current grid contents
+      targetsGrid.innerHTML = "";
+
+      // Filter array based on selected button
+      const filteredTargets = selectedCategory === "all"
+        ? astroTargets
+        : astroTargets.filter(target => target.type === selectedCategory);
+
+      // Build an HTML card for each matching target
+      filteredTargets.forEach(target => {
+        const card = document.createElement("article");
+        card.className = "group bg-space-900/90 border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-6 flex flex-col justify-between transition duration-300 hover:-translate-y-1 shadow-lg";
+
+        card.innerHTML = `
+          <div>
+            <!-- Top Row: Catalog Badge & Object Type -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg text-xs font-bold tracking-wider bg-slate-800 text-cyan-300 border border-slate-700">
+                ${target.catalog}
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium border ${target.badgeColor}">
+                ${target.type}
+              </span>
+            </div>
+
+            <!-- Target Title & Description -->
+            <h3 class="text-xl font-bold text-white group-hover:text-cyan-300 transition mb-2">
+              ${target.name}
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              ${target.description}
+            </p>
+          </div>
+
+          <!-- Bottom Metadata Box -->
+          <div class="pt-4 border-t border-slate-800/80 grid grid-cols-2 gap-3 text-xs">
+            <div class="bg-space-950/70 p-2.5 rounded-xl border border-slate-800/60">
+              <span class="block text-slate-400 mb-0.5">Best Season</span>
+              <span class="font-semibold text-slate-200">${target.season}</span>
+            </div>
+            <div class="bg-space-950/70 p-2.5 rounded-xl border border-slate-800/60">
+              <span class="block text-slate-400 mb-0.5">Recommended Sky</span>
+              <span class="font-semibold text-cyan-300">${target.bortle}</span>
+            </div>
+          </div>
+        `;
+
+        targetsGrid.appendChild(card);
+      });
+    }
+
+    // Attach click listeners to each filter button
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        // 1. Reset active styling on all buttons
+        filterButtons.forEach(btn => {
+          btn.classList.remove("bg-cyan-500", "text-slate-950", "shadow-lg", "shadow-cyan-500/20");
+          btn.classList.add("bg-space-800", "text-slate-300", "border", "border-slate-700/60");
+          btn.setAttribute("aria-pressed", btn === button);
+        });
+
+        // 2. Highlight the clicked button
+        button.classList.remove("bg-space-800", "text-slate-300", "border", "border-slate-700/60");
+        button.classList.add("bg-cyan-500", "text-slate-950", "shadow-lg", "shadow-cyan-500/20");
+
+        // 3. Re-render the target cards using the button's data-filter attribute
+        const category = button.getAttribute("data-filter");
+        renderTargets(category);
+      });
+    });
+
+    // =========================================================================
+    // 4. INTERACTIVE BORTLE SCALE LOGIC
+    // =========================================================================
+    const bortleSlider = document.getElementById("bortle-slider");
+    const sliderLabelValue = document.getElementById("slider-label-value");
+    const bortleButtonsContainer = document.getElementById("bortle-buttons");
+
+    // Readout card elements
+    const readoutBadge = document.getElementById("readout-badge");
+    const readoutColorDot = document.getElementById("readout-color-dot");
+    const readoutTitle = document.getElementById("readout-title");
+    const readoutMagnitude = document.getElementById("readout-magnitude");
+    const readoutMilkyway = document.getElementById("readout-milkyway");
+    const readoutTips = document.getElementById("readout-tips");
+
+    // Generate buttons 1 through 9 dynamically
+    for (let i = 1; i <= 9; i++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = i;
+      btn.dataset.classNum = i;
+      btn.className = "bortle-num-btn py-2 rounded-xl text-xs sm:text-sm font-bold transition border border-slate-700/70 bg-space-800 text-slate-300 hover:border-cyan-400";
+      btn.addEventListener("click", () => updateBortleScale(i));
+      bortleButtonsContainer.appendChild(btn);
+    }
+
+    // Function to update the slider, buttons, and readout card together
+    function updateBortleScale(classNumber) {
+      const data = bortleData[classNumber];
+      if (!data) return;
+
+      // Sync slider value and text label
+      bortleSlider.value = classNumber;
+      sliderLabelValue.textContent = `Class ${classNumber}`;
+
+      // Highlight the active numbered button
+      const allNumButtons = document.querySelectorAll(".bortle-num-btn");
+      allNumButtons.forEach(btn => {
+        const isActive = Number(btn.dataset.classNum) === Number(classNumber);
+        btn.setAttribute("aria-pressed", isActive);
+        if (isActive) {
+          btn.className = "bortle-num-btn py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-cyan-500 text-slate-950 border border-cyan-400 shadow-md shadow-cyan-500/25";
+        } else {
+          btn.className = "bortle-num-btn py-2 rounded-xl text-xs sm:text-sm font-bold transition border border-slate-700/70 bg-space-800 text-slate-300 hover:border-cyan-400";
+        }
+      });
+
+      // Update Readout Card text and color badge
+      readoutBadge.textContent = `Class ${classNumber}`;
+      readoutBadge.className = `px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider border ${data.badgeClass}`;
+      readoutColorDot.className = `w-3 h-3 rounded-full inline-block ${data.dotClass}`;
+      readoutTitle.textContent = data.title;
+      readoutMagnitude.textContent = data.magnitude;
+      readoutMilkyway.textContent = data.milkyWay;
+      readoutTips.textContent = data.tips;
+    }
+
+    // Listen for changes when user drags the range slider
+    bortleSlider.addEventListener("input", (event) => {
+      updateBortleScale(event.target.value);
+    });
+
+    // =========================================================================
+    // 5. INITIALIZE PAGE ON LOAD
+    // =========================================================================
+    renderTargets("all");
+    updateBortleScale(4);
+  </script>
+</body>
+</html>

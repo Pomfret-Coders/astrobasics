@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CosmicLens | Using a Smart Telescope</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            space: {
+              950: '#050814',
+              900: '#0b1026',
+              800: '#131b3a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-space-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 relative overflow-x-hidden">
+
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-purple-700/20 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/3 -right-32 w-96 h-96 bg-cyan-600/15 rounded-full blur-3xl"></div>
+    <div class="absolute inset-0 opacity-40" style="background-image: radial-gradient(#ffffff 1px, transparent 1px), radial-gradient(#a5f3fc 1px, transparent 1px); background-size: 90px 90px, 140px 140px; background-position: 0 0, 45px 45px;"></div>
+  </div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <nav aria-label="Guide" class="flex flex-wrap justify-center gap-2 mb-10">
+      <a href="astrophotography_guide_bortle_scale.html" class="px-4 py-2 rounded-xl bg-space-800 hover:bg-space-800/80 border border-slate-700/70 text-sm font-medium text-slate-200 transition">
+        Targets &amp; sky
+      </a>
+      <a href="smart_telescopes.html" aria-current="page" class="px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 text-sm font-medium shadow-lg shadow-cyan-500/20">
+        Smart telescopes
+      </a>
+    </nav>
+
+    <header class="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-space-800/80 border border-purple-500/30 text-cyan-300 text-xs font-medium tracking-wide uppercase mb-4">
+        <span>✨ Night Sky Field Guide</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
+        Using a <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">Smart Telescope</span>
+      </h1>
+      <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
+        The scope plate-solves, focuses, tracks, and live-stacks. You choose the target, the filter, and when to stop. This page is the first-night routine and the settings that actually change the picture.
+      </p>
+      <nav class="mt-6 flex flex-wrap justify-center gap-3">
+        <a href="#session" class="px-4 py-2 rounded-xl bg-space-800 hover:bg-space-800/80 border border-slate-700/70 text-sm font-medium text-slate-200 transition">
+          First night
+        </a>
+        <a href="#planner" class="px-4 py-2 rounded-xl bg-space-800 hover:bg-space-800/80 border border-slate-700/70 text-sm font-medium text-slate-200 transition">
+          Exposure planner
+        </a>
+        <a href="#scopes" class="px-4 py-2 rounded-xl bg-space-800 hover:bg-space-800/80 border border-slate-700/70 text-sm font-medium text-slate-200 transition">
+          Which scope
+        </a>
+      </nav>
+    </header>
+
+    <section id="session" class="mb-20">
+      <div class="mb-8 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">A first night, in order</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-1">
+          Seestar, Dwarf, Vespera, and Origin apps use different labels. The sequence underneath is the same.
+        </p>
+      </div>
+
+      <ol class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <li class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <p class="text-cyan-300 text-sm font-semibold mb-1">1 · The afternoon before</p>
+          <p class="text-slate-300 text-sm leading-relaxed">Charge the scope with the charger the maker specifies. Install the app, connect once, and take the firmware update. The first pairing often asks you to press a button on the scope and activate it online.</p>
+        </li>
+        <li class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <p class="text-cyan-300 text-sm font-semibold mb-1">2 · A level spot</p>
+          <p class="text-slate-300 text-sm leading-relaxed">Firm ground, legs spread, away from porch lights and security floods. Level the tripod before you power on. Skip the session if the wind is more than a gentle breeze — the app will reject a large share of the frames.</p>
+        </li>
+        <li class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <p class="text-cyan-300 text-sm font-semibold mb-1">3 · Join its Wi-Fi</p>
+          <p class="text-slate-300 text-sm leading-relaxed">These scopes run their own hotspot. The phone does not need a cell signal. Hold power until the scope says it is ready, then connect in the app. On some Android phones you join that network from system Wi-Fi settings first.</p>
+        </li>
+        <li class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <p class="text-cyan-300 text-sm font-semibold mb-1">4 · Let the first target initialize</p>
+          <p class="text-slate-300 text-sm leading-relaxed">Plate solving is a photo of the stars matched to a catalog, so the scope knows where it is pointed. The first GoTo of the night also focuses. That routine usually runs once per power-on. Later targets start faster.</p>
+        </li>
+        <li class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <p class="text-cyan-300 text-sm font-semibold mb-1">5 · Pick something high</p>
+          <p class="text-slate-300 text-sm leading-relaxed">Use the app’s list for tonight and favor a high altitude, roughly 40° or more. You shoot through less air and less of the neighbor’s light dome. Orion, Andromeda, and the Pleiades are the usual first successes.</p>
+        </li>
+        <li class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <p class="text-cyan-300 text-sm font-semibold mb-1">6 · Stack, then leave it</p>
+          <p class="text-slate-300 text-sm leading-relaxed">Turn on “save each frame” before the first exposure if you want to reprocess later. The live view is a running stack. Locking the phone or dropping Wi-Fi does not stop the scope on most models — reconnect and the image has kept going.</p>
+        </li>
+      </ol>
+
+      <div class="mt-4 bg-space-900/60 border border-slate-800 rounded-2xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <h3 class="text-white font-semibold mb-2">Alt-az, the first-night mount</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">The scope stands upright and tracks up-down and left-right. The field slowly rotates, so a single exposure stays short — about 10 seconds on a Seestar. The app stacks hundreds of those frames. This is the mode to learn on.</p>
+        </div>
+        <div>
+          <h3 class="text-white font-semibold mb-2">Equatorial, after you own a wedge</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">A wedge or tilt head angles the scope to your latitude and toward the pole, so stars rotate around the frame instead of smearing across it. Get both alignment errors under about 1°, then you can try 20–60 second frames. Do not touch the tripod after that.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="planner" class="mb-20">
+      <div class="mb-8 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Plan the exposure</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-1">
+          Three choices cover most nights. Sky classes match the
+          <a href="astrophotography_guide_bortle_scale.html#bortle-section" class="text-cyan-300 underline decoration-cyan-400/40 underline-offset-2 hover:text-cyan-200">Bortle scale</a>:
+          dark is 1–4, suburban is 5–6, city is 7–9.
+        </p>
+      </div>
+
+      <div class="bg-space-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+          <fieldset>
+            <legend class="text-sm font-medium text-slate-300 mb-3">Mount</legend>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Mount mode">
+              <button type="button" data-group="mount" data-value="altaz" class="choice-btn px-4 py-2 rounded-xl text-sm font-medium transition">Alt-az</button>
+              <button type="button" data-group="mount" data-value="eq" class="choice-btn px-4 py-2 rounded-xl text-sm font-medium transition">Equatorial</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend class="text-sm font-medium text-slate-300 mb-3">Sky</legend>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Sky quality">
+              <button type="button" data-group="sky" data-value="dark" class="choice-btn px-4 py-2 rounded-xl text-sm font-medium transition">Dark</button>
+              <button type="button" data-group="sky" data-value="suburban" class="choice-btn px-4 py-2 rounded-xl text-sm font-medium transition">Suburban</button>
+              <button type="button" data-group="sky" data-value="city" class="choice-btn px-4 py-2 rounded-xl text-sm font-medium transition">City</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend class="text-sm font-medium text-slate-300 mb-3">Target</legend>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Target type">
+              <button type="button" data-group="target" data-value="nebula" class="choice-btn px-4 py-2 rounded-xl text-sm font-medium transition">Emission nebula</button>
+              <button type="button" data-group="target" data-value="galaxy" class="choice-btn px-4 py-2 rounded-xl text-sm font-medium transition">Galaxy</button>
+              <button type="button" data-group="target" data-value="wide" class="choice-btn px-4 py-2 rounded-xl text-sm font-medium transition">Milky Way</button>
+              <button type="button" data-group="target" data-value="moon" class="choice-btn px-4 py-2 rounded-xl text-sm font-medium transition">Moon</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div id="plan-readout" class="bg-space-950/90 border border-slate-800/90 rounded-2xl p-5 sm:p-7" aria-live="polite">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+            <div>
+              <span id="plan-badge" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Suburban · Alt-az</span>
+              <h3 id="plan-title" class="text-xl sm:text-2xl font-bold text-white mt-2">Bright nebula from a suburban yard</h3>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-5">
+            <div class="bg-space-900/60 p-4 rounded-xl border border-slate-800/70">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-1.5">Exposure</h4>
+              <p id="plan-exposure" class="text-slate-300 text-sm leading-relaxed"></p>
+            </div>
+            <div class="bg-space-900/60 p-4 rounded-xl border border-slate-800/70">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-1.5">Filter</h4>
+              <p id="plan-filter" class="text-slate-300 text-sm leading-relaxed"></p>
+            </div>
+            <div class="bg-space-900/60 p-4 rounded-xl border border-slate-800/70">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-emerald-300 mb-1.5">How long to stay</h4>
+              <p id="plan-time" class="text-slate-300 text-sm leading-relaxed"></p>
+            </div>
+          </div>
+          <p id="plan-note" class="text-slate-400 text-sm leading-relaxed mt-5"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="scopes" class="mb-20">
+      <div class="mb-8 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Which scope does which job</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-1">Aperture and field of view decide the target list. All of these are deep-sky and lunar cameras. None of them replace a long planetary telescope.</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <article class="bg-space-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col">
+          <h3 class="text-xl font-bold text-white mb-2">Wide and light</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4">Seestar S30 Pro and Dwarf 3. A 30–35 mm tele lens around 150–160 mm focal length, plus a separate wide camera for the Milky Way. The S30 Pro tele field is about 4.6°. Dwarf 3’s telephoto is 35 mm at 150 mm. Both weigh under 2 kg.</p>
+          <p class="mt-auto text-sm text-cyan-300">Big nebulae, the Milky Way, and travel.</p>
+        </article>
+        <article class="bg-space-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col">
+          <h3 class="text-xl font-bold text-white mb-2">The 50 mm class</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4">Seestar S50 Pro and Vaonis Vespera Pro. 50 mm aperture at roughly 250–260 mm. The S50 Pro tele field is about 2.8° and has a swing-in dual-band filter. Vespera Pro’s sensor covers a square about 1.6° on a side and is built for mosaics. The older S50 (50 mm, 250 mm) is discontinued and still common.</p>
+          <p class="mt-auto text-sm text-cyan-300">The usual list: Orion, Andromeda, the Pleiades.</p>
+        </article>
+        <article class="bg-space-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col">
+          <h3 class="text-xl font-bold text-white mb-2">The light bucket</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4">Celestron Origin. 152 mm RASA optics, 335 mm focal length, f/2.2, on a full-size GoTo mount rather than a tabletop tripod. The field is still a little over a degree. A filter drawer takes ordinary astrophotography filters, and a heater fights dew.</p>
+          <p class="mt-auto text-sm text-cyan-300">Fainter targets from one backyard, in less time.</p>
+        </article>
+      </div>
+      <p class="text-slate-500 text-sm mt-4 max-w-3xl">Unistellar’s eVscope and Odyssey line is aimed more at enhanced viewing in the app, and at citizen-science observations, than at handing you a folder of raw frames to stack yourself.</p>
+    </section>
+
+    <section id="trouble" class="mb-12">
+      <div class="mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">When the picture looks wrong</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-white font-semibold mb-2">Stars trail on every frame</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">In alt-az, shorten the exposure. In equatorial mode, polar alignment has slipped — check that both errors are still under about 1°, and that the scope has not twisted on its 3/8″ screw. Wind does the same thing.</p>
+        </article>
+        <article class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-white font-semibold mb-2">Stars are soft, not trailed</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Run focus again. A falling temperature shifts it. If the front glass is fogged, the stack will look milky no matter how long you leave it. Origin has a built-in heater; smaller scopes need a dew strap or a break to warm up.</p>
+        </article>
+        <article class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-white font-semibold mb-2">The nebula is a gray blob</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Swing in the dual-band filter, or you are shooting a broadband target (a galaxy, the Pleiades) through that filter and deleting most of its light. Confirm which filter is in the path before you spend an hour.</p>
+        </article>
+        <article class="bg-space-900/90 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-white font-semibold mb-2">The target is cut off</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Andromeda and the North America Nebula are larger than a 250 mm field. Use mosaic mode, or the wide camera on an S30 Pro or Dwarf 3. Framing in the app is the fix — more exposure will not widen the sensor.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="text-center text-slate-500 text-xs pt-6 border-t border-slate-800/60">
+      Clear skies. Specs follow current ZWO, DWARFLAB, Vaonis, and Celestron figures for the models named above.
+    </footer>
+  </div>
+
+  <script>
+    const choice = { mount: "altaz", sky: "suburban", target: "nebula" };
+
+    const mountLabel = { altaz: "Alt-az", eq: "Equatorial" };
+    const skyLabel = { dark: "Dark sky", suburban: "Suburban", city: "City" };
+
+    const titles = {
+      nebula: {
+        dark: "Emission nebula under a dark sky",
+        suburban: "Bright nebula from a suburban yard",
+        city: "A bright nebula through city glow"
+      },
+      galaxy: {
+        dark: "A galaxy on a dark night",
+        suburban: "A galaxy from the suburbs",
+        city: "A galaxy from the city"
+      },
+      wide: {
+        dark: "Milky Way on a dark night",
+        suburban: "The bright Milky Way from the suburbs",
+        city: "Milky Way from the city"
+      },
+      moon: {
+        dark: "The Moon",
+        suburban: "The Moon",
+        city: "The Moon from anywhere"
+      }
+    };
+
+    function exposureCopy() {
+      if (choice.target === "moon") {
+        return "A fraction of a second up to a couple of seconds. Use the app’s lunar mode. A 10-second deep-sky frame will blow the Moon out to white.";
+      }
+      if (choice.mount === "eq") {
+        return "Start at 20–30 seconds. Try 60 seconds only after polar error stays under about 1° and the app is keeping most frames. One trailed 60-second frame is a wasted minute.";
+      }
+      if (choice.target === "wide") {
+        return "About 10 seconds on the tele lens. On the wide camera, use the app’s Milky Way mode — that lens is short enough that a longer frame still looks sharp.";
+      }
+      return "About 10 seconds. Alt-az field rotation softens stars if a single frame runs much longer. Let the stack do the work.";
+    }
+
+    function filterCopy() {
+      if (choice.target === "moon") {
+        return "None. Take the dual-band filter out of the path. It only dims the Moon.";
+      }
+      if (choice.target === "galaxy") {
+        return "IR-cut, or no filter. A dual-band filter keeps nebula lines and throws away most of a galaxy’s light.";
+      }
+      if (choice.target === "wide") {
+        if (choice.sky === "dark") {
+          return "IR-cut. You want star color and dust lanes. A nebula filter removes both.";
+        }
+        return "IR-cut for the Milky Way itself. Use dual-band only when the wide frame is a huge emission region, such as the North America Nebula or the Cygnus complex.";
+      }
+      if (choice.sky === "dark") {
+        return "IR-cut if you want natural star color. Dual-band (H-alpha and OIII) if you want the gas to pop and you can spare the star color.";
+      }
+      return "Dual-band, if the scope has one. It rejects most street lighting and leaves the hydrogen and oxygen in the nebula.";
+    }
+
+    function timeCopy() {
+      const { sky, target } = choice;
+      if (target === "moon") {
+        return "A few minutes. The Moon does not reward an hour of stacking the way a nebula does.";
+      }
+      if (target === "galaxy" && sky === "city") {
+        return "Don’t spend the night on it. An hour may show Andromeda’s core and little else. Switch to a bright emission nebula, or wait for a darker site.";
+      }
+      if (target === "wide" && sky === "city") {
+        return "The Milky Way will not show through this sky. Point the wide lens at a bright nebula, or go somewhere darker.";
+      }
+      const lines = {
+        nebula: {
+          dark: "20–60 minutes. Structure shows up sooner under a dark sky. Extra time still fills in the faint edges.",
+          suburban: "30–90 minutes, while the target stays above about 40°. Orion, the Lagoon, and the Heart Nebula are the ones that hold up.",
+          city: "45–90 minutes on a bright nebula only. Faint ones stay gray no matter how long you sit there."
+        },
+        galaxy: {
+          dark: "45–120 minutes. If the galaxy is larger than the tele field, mosaic it or use the wide lens. More time does not widen the frame.",
+          suburban: "60–120 minutes, and only while it is high. Expect the bright core more than the faint outer arms."
+        },
+        wide: {
+          dark: "15–40 minutes. This is the sky the wide lens is for.",
+          suburban: "20–40 minutes on the bright summer Milky Way core, or a mosaic of one large nebula."
+        }
+      };
+      return lines[target][sky];
+    }
+
+    function noteCopy() {
+      const mountNote = choice.mount === "eq"
+        ? "Lock every knob after polar alignment and do not move the tripod. A small twist puts you back to drifted stars."
+        : "Level matters more than people expect. A tilted alt-az tripod makes the scope work harder and reject more frames.";
+      const saveNote = " Turn on save-each-frame before you start if you want to restack on a computer. The JPEG in the app is the preview.";
+      const math = stackMath();
+      return mountNote + saveNote + (math ? " " + math : "");
+    }
+
+    function stackMath() {
+      if (choice.target === "moon") return "";
+      if (choice.target === "galaxy" && choice.sky === "city") return "";
+      if (choice.target === "wide" && choice.sky === "city") return "";
+      const seconds = choice.mount === "eq" ? 30 : 10;
+      const minutes = choice.target === "galaxy" ? 60 : 30;
+      const frames = Math.round((minutes * 60) / seconds);
+      return `At ${seconds}-second frames, ${minutes} minutes of kept data is ${frames} exposures. Noise grows with the square root of that count, so four times the stack time is what halves it.`;
+    }
+
+    function badgeClass() {
+      if (choice.sky === "city" && (choice.target === "galaxy" || choice.target === "wide")) {
+        return "bg-rose-500/20 text-rose-300 border-rose-500/30";
+      }
+      if (choice.sky === "dark") return "bg-indigo-500/20 text-indigo-300 border-indigo-500/30";
+      if (choice.sky === "city") return "bg-amber-500/20 text-amber-300 border-amber-500/30";
+      return "bg-emerald-500/20 text-emerald-300 border-emerald-500/30";
+    }
+
+    const planBadge = document.getElementById("plan-badge");
+    const planTitle = document.getElementById("plan-title");
+    const planExposure = document.getElementById("plan-exposure");
+    const planFilter = document.getElementById("plan-filter");
+    const planTime = document.getElementById("plan-time");
+    const planNote = document.getElementById("plan-note");
+
+    function renderPlan() {
+      planBadge.textContent = `${skyLabel[choice.sky]} · ${mountLabel[choice.mount]}`;
+      planBadge.className = `px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider border ${badgeClass()}`;
+      planTitle.textContent = titles[choice.target][choice.sky];
+      planExposure.textContent = exposureCopy();
+      planFilter.textContent = filterCopy();
+      planTime.textContent = timeCopy();
+      planNote.textContent = noteCopy();
+
+      document.querySelectorAll(".choice-btn").forEach((btn) => {
+        const on = choice[btn.dataset.group] === btn.dataset.value;
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        btn.className = on
+          ? "choice-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20"
+          : "choice-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-space-800 text-slate-300 hover:bg-slate-800 border border-slate-700/60";
+      });
+    }
+
+    document.querySelectorAll(".choice-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        choice[btn.dataset.group] = btn.dataset.value;
+        renderPlan();
+      });
+    });
+
+    renderPlan();
+  </script>
+</body>
+</html>
